@@ -1,0 +1,73 @@
+# pergola.yaml — Haben-Stack, übersetzt aus compose.yml.
+# Caddy entfällt: TLS Overnahme das Pergola-Ingress.
+version: v1
+
+components:
+  - name: app
+    docker:
+      image: tristanteu/haben:latest
+    ports:
+      - 3000
+    ingresses:
+      - host: app
+        port: 3000
+    storage:
+      - name: belege
+        path: /var/lib/haben/belege
+        size: 5Gi
+      - name: eric
+        path: /var/lib/haben/eric
+        size: 1Gi
+      - name: eric-log
+        path: /var/lib/haben/eric-log
+        size: 256Mi
+    env:
+      - name: DATABASE_URL
+        value: postgres://haben:$(DB_PASSWORD)@$(DB_HOST):5432/haben
+      - name: DB_HOST
+        component-ref: db
+      - name: DB_PASSWORD
+        config-ref: DB_PASSWORD
+      - name: BETTER_AUTH_URL
+        config-ref: BETTER_AUTH_URL
+        value: https://app-haben-dev.apps.pergola.cloud
+      - name: BETTER_AUTH_SECRET
+        config-ref: AUTH_SECRET
+      - name: HABEN_ENCRYPTION_KEY
+        config-ref: ENCRYPTION_KEY
+      - name: OIDC_ONLY
+        config-ref: OIDC_ONLY
+      - name: OIDC_ISSUER
+        config-ref: OIDC_ISSUER
+      - name: OIDC_CLIENT_ID
+        config-ref: OIDC_CLIENT_ID
+      - name: OIDC_CLIENT_SECRET
+        config-ref: OIDC_CLIENT_SECRET
+      - name: OIDC_DISPLAY_NAME
+        config-ref: OIDC_DISPLAY_NAME
+      - name: OIDC_GROUPS_CLAIM
+        config-ref: OIDC_GROUPS_CLAIM
+        value: groups
+      - name: OIDC_GROUP_INHABER
+        config-ref: OIDC_GROUP_INHABER
+      - name: OIDC_GROUP_STEUERBERATUNG
+        config-ref: OIDC_GROUP_STEUERBERATUNG
+      - name: HABEN_FIRMENPORTAL_URL
+        config-ref: HABEN_FIRMENPORTAL_URL
+
+  - name: db
+    docker:
+      image: tristanteu/haben-db:latest
+    ports:
+      - 5432
+    storage:
+      - name: pgdata
+        path: /var/lib/postgresql/data
+        size: 5Gi
+    env:
+      - name: POSTGRES_USER
+        value: haben
+      - name: POSTGRES_DB
+        value: haben
+      - name: POSTGRES_PASSWORD
+        config-ref: DB_PASSWORD
