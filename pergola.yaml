@@ -23,7 +23,7 @@ components:
         size: 256Mi
     env:
       - name: DATABASE_URL
-        value: postgres://haben:$(DB_PASSWORD)@$(DB_HOST):5432/haben
+        config-ref: DATABASE_URL
       - name: DB_HOST
         component-ref: db
       - name: DB_PASSWORD
