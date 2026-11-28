@@ -48,12 +48,6 @@ components:
       - name: OIDC_GROUPS_CLAIM
         config-ref: OIDC_GROUPS_CLAIM
         value: groups
-      - name: OIDC_GROUP_INHABER
-        config-ref: OIDC_GROUP_INHABER
-      - name: OIDC_GROUP_STEUERBERATUNG
-        config-ref: OIDC_GROUP_STEUERBERATUNG
-      - name: HABEN_FIRMENPORTAL_URL
-        config-ref: HABEN_FIRMENPORTAL_URL
 
   - name: db
     docker:
