@@ -48,6 +48,13 @@ components:
       - name: OIDC_GROUPS_CLAIM
         config-ref: OIDC_GROUPS_CLAIM
         value: groups
+      - name: OIDC_SCOPES
+        config-ref: OIDC_SCOPES
+        value: openid profile email groups
+      - name: OIDC_GROUP_INHABER
+        config-ref: OIDC_GROUP_INHABER
+      - name: OIDC_GROUP_STEUERBERATUNG
+        config-ref: OIDC_GROUP_STEUERBERATUNG
 
   - name: db
     docker:
